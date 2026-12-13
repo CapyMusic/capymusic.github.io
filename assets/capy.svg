@@ -10,7 +10,6 @@
     /* Capy escucha música: cabecea al pulso inclinándose a cada lado, y las notas suben bailando. */
     #cabeza  { transform-box: view-box; transform-origin: 200px 236px; animation: groove 1.6s ease-in-out infinite; }
     #cuerpo  { transform-box: fill-box; transform-origin: 50% 100%; animation: respira 0.8s ease-in-out infinite; }
-    #ojos    { transform-box: fill-box; transform-origin: 50% 50%; animation: parpadea 4s infinite; }
     #luces   { animation: late 0.8s ease-in-out infinite; }
     #piso    { animation: late 0.8s ease-in-out infinite; }
     .nota    { opacity: 0; animation: flota-der 2.4s ease-out infinite; }

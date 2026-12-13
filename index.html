@@ -97,7 +97,98 @@
   .boton svg { width: 18px; height: 18px; }
 
   .escenario { position: relative; justify-self: center; width: min(420px, 100%); }
-  .escenario img { width: 100%; height: auto; }
+  .escenario > svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  /* ---------- Capy ---------- */
+  #capy .cabeza   { transform-box: view-box; transform-origin: 200px 236px; transition: transform .4s ease; }
+  #capy .cuerpo   { transform-box: view-box; transform-origin: 200px 360px; }
+  #capy .parpado  { transform-box: view-box; transform: scaleY(0); transition: transform .35s ease; }
+  #capy .parpado.izq { transform-origin: 152px 127px; }
+  #capy .parpado.der { transform-origin: 248px 127px; }
+  #capy .luces, #capy .piso, #capy .nota, #capy .cejas, #capy .boca-feliz, #capy .boca-molesta, #capy .enojo { transition: opacity .35s ease; }
+  #capy .cejas, #capy .boca-molesta, #capy .enojo { opacity: 0; }
+  #capy .nota { opacity: 0; }
+
+  /* Sonando: cabecea, respira al pulso, parpadea y suben notas */
+  #capy.sonando .cabeza  { animation: capy-groove 1.6s ease-in-out infinite; }
+  #capy.sonando .cuerpo  { animation: capy-respira .8s ease-in-out infinite; }
+  #capy.sonando .parpado { animation: capy-parpadea 4s infinite; }
+  #capy.sonando .luces, #capy.sonando .piso { animation: capy-late .8s ease-in-out infinite; }
+  #capy.sonando .nota    { animation: capy-flota-der 2.4s ease-out infinite; }
+  #capy.sonando .nota.n2 { animation-name: capy-flota-izq; animation-delay: .8s; }
+  #capy.sonando .nota.n3 { animation-delay: 1.6s; }
+
+  /* En pausa: resopla, baja la cabeza, cejas fruncidas, párpados a media asta y boca hacia abajo */
+  #capy.pausado .cabeza  { animation: capy-resopla .6s ease-out forwards; }
+  #capy.pausado .parpado { transform: scaleY(.45); }
+  #capy.pausado .cejas, #capy.pausado .boca-molesta { opacity: 1; }
+  #capy.pausado .boca-feliz { opacity: 0; }
+  #capy.pausado .luces { opacity: .2; }
+  #capy.pausado .piso  { opacity: .3; }
+  #capy.pausado .enojo { opacity: 1; animation: capy-enojo 1.2s ease-in-out .4s infinite; transform-box: fill-box; transform-origin: center; }
+
+  @keyframes capy-groove {
+    0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+    25%           { transform: translateY(6px) rotate(-4deg); }
+    75%           { transform: translateY(6px) rotate(4deg); }
+  }
+  @keyframes capy-resopla {
+    0%   { transform: translateY(0) rotate(0deg); }
+    35%  { transform: translateY(-4px) rotate(3deg); }
+    100% { transform: translateY(5px) rotate(-3deg); }
+  }
+  @keyframes capy-respira  { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.975); } }
+  @keyframes capy-parpadea { 0%, 92%, 100% { transform: scaleY(0); } 95% { transform: scaleY(1); } }
+  @keyframes capy-late     { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  @keyframes capy-enojo    { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+  @keyframes capy-flota-der {
+    0%   { opacity: 0; transform: translate(0, 10px) rotate(0deg) scale(.7); }
+    15%  { opacity: 1; }
+    40%  { transform: translate(14px, -24px) rotate(14deg) scale(1); }
+    70%  { opacity: .9; transform: translate(2px, -52px) rotate(-8deg) scale(1); }
+    100% { opacity: 0; transform: translate(18px, -84px) rotate(12deg) scale(.9); }
+  }
+  @keyframes capy-flota-izq {
+    0%   { opacity: 0; transform: translate(0, 10px) rotate(0deg) scale(.7); }
+    15%  { opacity: 1; }
+    40%  { transform: translate(-14px, -24px) rotate(-14deg) scale(1); }
+    70%  { opacity: .9; transform: translate(-2px, -52px) rotate(8deg) scale(1); }
+    100% { opacity: 0; transform: translate(-18px, -84px) rotate(-12deg) scale(.9); }
+  }
+
+  /* Reproductor */
+  .reproductor {
+    display: flex; align-items: center; gap: 12px; width: max-content; max-width: 100%;
+    margin: 6px auto 0; padding: 8px 16px 8px 8px; border-radius: 999px;
+    background: color-mix(in srgb, var(--superficie-2) 85%, transparent); border: 1px solid var(--linea);
+    backdrop-filter: blur(8px); text-align: left;
+  }
+  .reproductor .play {
+    flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center; background: var(--senal); color: #04120f;
+    box-shadow: 0 0 18px -4px var(--senal); transition: transform .15s, background .2s, box-shadow .2s;
+  }
+  .reproductor .play:hover { transform: scale(1.07); }
+  .reproductor .play svg { width: 16px; height: 16px; }
+  .reproductor .play .icono-play { display: none; }
+  .reproductor.pausado .play { background: var(--superficie); color: var(--senal); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--senal) 55%, transparent); }
+  .reproductor.pausado .play .icono-play { display: block; }
+  .reproductor.pausado .play .icono-pausa { display: none; }
+  .reproductor .pista { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .reproductor .titulo { font-size: 14px; font-weight: 600; }
+  .reproductor .estado-capy { font-size: 12px; color: var(--suave); }
+  .mini-eq { display: flex; align-items: flex-end; gap: 3px; height: 16px; margin-left: 4px; }
+  .mini-eq i { width: 3px; height: 100%; border-radius: 2px; background: var(--senal); transform-origin: bottom; animation: mini-eq .7s ease-in-out infinite alternate; }
+  .mini-eq i:nth-child(2) { animation-delay: -.25s; animation-duration: .55s; }
+  .mini-eq i:nth-child(3) { animation-delay: -.5s;  animation-duration: .8s; }
+  .mini-eq i:nth-child(4) { animation-delay: -.1s;  animation-duration: .6s; }
+  @keyframes mini-eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+  .reproductor.pausado .mini-eq i { animation-play-state: paused; opacity: .35; }
+
+  /* En pausa el ecualizador de fondo también se apaga */
+  .portada.pausado .ecualizador { opacity: .12; }
+  .portada.pausado .ecualizador span { animation-play-state: paused; }
+  .ecualizador { transition: opacity .5s ease; }
 
   /* Ecualizador del fondo */
   .ecualizador {
@@ -198,6 +289,12 @@
     html { scroll-behavior: auto; }
     /* Con "Reducir movimiento" activado las barras igual se mueven, pero lento y suave. */
     .ecualizador span { animation-duration: 1.1s, calc(var(--d, 1s) * 4); }
+    /* Capy sigue escuchando, pero más tranquilo */
+    #capy.sonando .cabeza { animation-duration: 2.6s; }
+    #capy.sonando .cuerpo, #capy.sonando .luces, #capy.sonando .piso { animation-duration: 1.3s; }
+    #capy.sonando .nota { animation-duration: 4s; }
+    #capy.sonando .nota.n2 { animation-delay: 1.33s; }
+    #capy.sonando .nota.n3 { animation-delay: 2.66s; }
     .boton, .tarjeta { transition: none; }
   }
 </style>
@@ -232,7 +329,63 @@
         </div>
       </div>
       <div class="escenario">
-        <img src="assets/capy.svg?v=2" width="420" height="420" data-i18n-alt="hero.alt" alt="Capy, un carpincho con audífonos, mueve la cabeza al ritmo de la música">
+        <svg id="capy" class="sonando" viewBox="0 0 400 400" role="img" data-i18n-label="hero.alt" aria-label="Capy, un carpincho con audífonos, mueve la cabeza al ritmo de la música">
+          <defs><radialGradient id="capy-brillo"><stop offset="0" stop-color="#2fd6c3" stop-opacity=".55"/><stop offset="1" stop-color="#2fd6c3" stop-opacity="0"/></radialGradient></defs>
+          <ellipse class="piso" cx="200" cy="364" rx="150" ry="22" fill="url(#capy-brillo)"/>
+          <g class="cuerpo">
+            <rect x="110" y="200" width="180" height="160" rx="80" fill="#9b6a3c"/>
+            <ellipse cx="200" cy="292" rx="56" ry="54" fill="#a8744a"/>
+            <ellipse cx="150" cy="298" rx="16" ry="23" fill="#7a5230"/>
+            <ellipse cx="250" cy="298" rx="16" ry="23" fill="#7a5230"/>
+            <rect x="134" y="338" width="48" height="24" rx="12" fill="#7a5230"/>
+            <rect x="218" y="338" width="48" height="24" rx="12" fill="#7a5230"/>
+          </g>
+          <g class="cabeza">
+            <ellipse cx="132" cy="100" rx="19" ry="15" fill="#9b6a3c"/>
+            <ellipse cx="132" cy="102" rx="10" ry="7" fill="#5a3a20"/>
+            <ellipse cx="268" cy="100" rx="19" ry="15" fill="#9b6a3c"/>
+            <ellipse cx="268" cy="102" rx="10" ry="7" fill="#5a3a20"/>
+            <rect x="100" y="92" width="200" height="148" rx="70" fill="#a8744a"/>
+            <rect x="140" y="160" width="120" height="72" rx="34" fill="#8a5c36"/>
+            <ellipse cx="181" cy="180" rx="7" ry="4.5" fill="#3a2616"/>
+            <ellipse cx="219" cy="180" rx="7" ry="4.5" fill="#3a2616"/>
+            <g fill="none" stroke="#1b120a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path class="boca-feliz" d="M200 190V204M186 204Q200 214 214 204"/>
+              <path class="boca-molesta" d="M200 190V202M187 212Q200 201 213 212"/>
+            </g>
+            <circle cx="132" cy="176" r="12" fill="#e08a7a" opacity=".55"/>
+            <circle cx="268" cy="176" r="12" fill="#e08a7a" opacity=".55"/>
+            <ellipse cx="152" cy="140" rx="9" ry="11" fill="#1b120a"/>
+            <circle cx="155" cy="136" r="3" fill="#fff"/>
+            <ellipse cx="248" cy="140" rx="9" ry="11" fill="#1b120a"/>
+            <circle cx="251" cy="136" r="3" fill="#fff"/>
+            <rect class="parpado izq" x="140" y="127" width="24" height="26" rx="12" fill="#a8744a"/>
+            <rect class="parpado der" x="236" y="127" width="24" height="26" rx="12" fill="#a8744a"/>
+            <path class="cejas" d="M137 114L165 123M263 114L235 123" fill="none" stroke="#5a3a20" stroke-width="5" stroke-linecap="round"/>
+            <path d="M95 152C95 40 305 40 305 152" fill="none" stroke="#4a4a52" stroke-width="16" stroke-linecap="round"/>
+            <path d="M95 152C95 40 305 40 305 152" fill="none" stroke="#0a0a0b" stroke-width="11" stroke-linecap="round"/>
+            <rect x="76" y="124" width="36" height="62" rx="15" fill="#0a0a0b" stroke="#4a4a52" stroke-width="3"/>
+            <rect x="288" y="124" width="36" height="62" rx="15" fill="#0a0a0b" stroke="#4a4a52" stroke-width="3"/>
+            <g class="luces" fill="#2fd6c3"><rect x="84" y="140" width="7" height="30" rx="3.5"/><rect x="309" y="140" width="7" height="30" rx="3.5"/></g>
+            <path class="enojo" d="M312 80Q318 80 318 74M326 74Q326 80 332 80M332 88Q326 88 326 94M318 94Q318 88 312 88" fill="none" stroke="#ff5f7e" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <g class="notas">
+          <g class="nota" style="transform-origin: 320px 110px"><g transform="translate(320 110) scale(1)" fill="#9b8cff"><ellipse rx="10" ry="7.5" transform="rotate(-20)"/><rect x="6" y="-42" width="4" height="42"/><path d="M10 -42Q24 -34 20 -18Q18 -28 10 -30Z"/></g></g>
+          <g class="nota n2" style="transform-origin: 72px 96px"><g transform="translate(72 96) scale(0.9)" fill="#2fd6c3"><ellipse rx="10" ry="7.5" transform="rotate(-20)"/><rect x="6" y="-42" width="4" height="42"/><path d="M10 -42Q24 -34 20 -18Q18 -28 10 -30Z"/></g></g>
+          <g class="nota n3" style="transform-origin: 348px 176px"><g transform="translate(348 176) scale(0.8)" fill="#2fd6c3"><ellipse rx="10" ry="7.5" transform="rotate(-20)"/><rect x="6" y="-42" width="4" height="42"/><path d="M10 -42Q24 -34 20 -18Q18 -28 10 -30Z"/></g></g>
+          </g>
+        </svg>
+        <div class="reproductor">
+          <button class="play" type="button" aria-pressed="true" aria-label="Pausar la música">
+            <svg class="icono-pausa" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+            <svg class="icono-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11a1 1 0 0 0 1.5.86l9-5.5a1 1 0 0 0 0-1.72l-9-5.5A1 1 0 0 0 4 2.5z"/></svg>
+          </button>
+          <div class="pista">
+            <span class="titulo" data-i18n="player.track">Lo que escucha Capy</span>
+            <span class="estado-capy" aria-live="polite">Sonando · Capy lo está disfrutando</span>
+          </div>
+          <div class="mini-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
       </div>
     </div>
     <div class="ecualizador" aria-hidden="true"></div>
@@ -374,6 +527,11 @@
     "hero.cta": "See the tools",
     "hero.code": "Code on GitHub",
     "hero.alt": "Capy, a capybara wearing headphones, bobs its head to the music",
+    "player.track": "What Capy is listening to",
+    "player.on": "Playing · Capy is vibing",
+    "player.off": "Paused · Capy is grumpy",
+    "player.pause": "Pause the music",
+    "player.play": "Resume the music",
     "tools.kicker": "// tools",
     "tools.title": "What I’m building",
     "tools.sub": "Every tool is free, runs on your computer, and its code is open so anyone can review it and, if they’d like, contribute improvements to be merged in.",
@@ -409,7 +567,13 @@
   // El español se toma del propio HTML, así no se escribe dos veces.
   const ES = { "title": document.title };
   document.querySelectorAll("[data-i18n]").forEach(el => ES[el.dataset.i18n] = el.innerHTML);
-  document.querySelectorAll("[data-i18n-alt]").forEach(el => ES[el.dataset.i18nAlt] = el.alt);
+  document.querySelectorAll("[data-i18n-label]").forEach(el => ES[el.dataset.i18nLabel] = el.getAttribute("aria-label"));
+  Object.assign(ES, {
+    "player.on": "Sonando · Capy lo está disfrutando",
+    "player.off": "En pausa · Capy está molesto",
+    "player.pause": "Pausar la música",
+    "player.play": "Reanudar la música",
+  });
   document.querySelectorAll("[data-i18n-content]").forEach(el => ES[el.dataset.i18nContent] = el.content);
 
   const botonIdioma = document.querySelector(".idioma");
@@ -419,7 +583,7 @@
     document.documentElement.lang = lang;
     document.title = t.title;
     document.querySelectorAll("[data-i18n]").forEach(el => { if (t[el.dataset.i18n]) el.innerHTML = t[el.dataset.i18n]; });
-    document.querySelectorAll("[data-i18n-alt]").forEach(el => el.alt = t[el.dataset.i18nAlt]);
+    document.querySelectorAll("[data-i18n-label]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nLabel]));
     document.querySelectorAll("[data-i18n-content]").forEach(el => el.content = t[el.dataset.i18nContent]);
     botonIdioma.textContent = lang === "en" ? "ES" : "EN";
     botonIdioma.setAttribute("aria-label", lang === "en" ? "Leer en español" : "Read in English");
@@ -427,7 +591,29 @@
     url.searchParams.set("lang", lang);
     history.replaceState(null, "", url);
     if (recordar) try { localStorage.setItem("idioma", lang); } catch (e) {}
+    pintarReproductor();
   }
+
+  // ---------- Reproductor: al pausar, Capy se detiene y se molesta ----------
+  const capy = document.getElementById("capy");
+  const portada = document.querySelector(".portada");
+  const reproductor = document.querySelector(".reproductor");
+  const botonPlay = reproductor.querySelector(".play");
+  const estadoCapy = reproductor.querySelector(".estado-capy");
+  let sonando = true;
+
+  function pintarReproductor() {
+    const t = document.documentElement.lang === "en" ? EN : ES;
+    capy.classList.toggle("sonando", sonando);
+    capy.classList.toggle("pausado", !sonando);
+    portada.classList.toggle("pausado", !sonando);
+    reproductor.classList.toggle("pausado", !sonando);
+    botonPlay.setAttribute("aria-pressed", String(sonando));
+    botonPlay.setAttribute("aria-label", t[sonando ? "player.pause" : "player.play"]);
+    estadoCapy.textContent = t[sonando ? "player.on" : "player.off"];
+  }
+
+  botonPlay.addEventListener("click", () => { sonando = !sonando; pintarReproductor(); });
 
   const pedido = new URLSearchParams(location.search).get("lang");
   let guardado = null;
