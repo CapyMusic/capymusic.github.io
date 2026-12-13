@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CapyMusic · Herramientas de música libres</title>
-<meta name="description" content="Plugins y apps de música gratis y de código abierto, para que el dinero no sea una barrera para crear.">
+<meta name="description" data-i18n-content="meta.desc" content="Plugins y apps de música gratis y de código abierto, para que el dinero no sea una barrera para crear.">
 <meta name="theme-color" content="#07070a">
 <link rel="icon" href="assets/capy-cabeza.svg" type="image/svg+xml">
 <style>
@@ -51,6 +51,14 @@
   .barra nav { display: flex; gap: 26px; font-size: 15px; }
   .barra nav a { color: var(--suave); text-decoration: none; transition: color .2s; }
   .barra nav a:hover { color: var(--texto); }
+  .barra nav { align-items: center; }
+  .idioma {
+    font: 600 12px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .06em;
+    padding: 7px 10px; border-radius: 8px; cursor: pointer;
+    color: var(--senal); background: transparent; border: 1px solid color-mix(in srgb, var(--senal) 45%, transparent);
+    transition: background .2s;
+  }
+  .idioma:hover { background: color-mix(in srgb, var(--senal) 14%, transparent); }
 
   /* ---------- Portada ---------- */
   .portada { position: relative; overflow: hidden; padding: 72px 0 120px; }
@@ -183,6 +191,7 @@
   }
   @media (max-width: 560px) {
     .barra nav a:not(.github) { display: none; }
+    .barra nav { gap: 16px; }
     .principios { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -199,9 +208,10 @@
   <div class="envoltura">
     <a class="marca" href="#"><img src="assets/capy-cabeza.svg" alt="">CapyMusic</a>
     <nav>
-      <a href="#herramientas">Herramientas</a>
-      <a href="#por-que">Por qué</a>
+      <a href="#herramientas" data-i18n="nav.tools">Herramientas</a>
+      <a href="#por-que" data-i18n="nav.why">Por qué</a>
       <a class="github" href="https://github.com/CapyMusic" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button class="idioma" type="button" aria-label="Read in English" data-i18n-aria="lang.label">EN</button>
     </nav>
   </div>
 </header>
@@ -210,19 +220,19 @@
   <section class="portada">
     <div class="envoltura">
       <div>
-        <span class="etiqueta"><span class="punto"></span>Gratis y de código abierto</span>
-        <h1>Que el dinero no sea <span class="resalta">la barrera</span> para hacer música.</h1>
-        <p class="bajada">Plugins y apps para practicar, componer y producir. Libres, sin suscripciones y hechos por un músico para músicos.</p>
+        <span class="etiqueta"><span class="punto"></span><span data-i18n="hero.tag">Gratis y de código abierto</span></span>
+        <h1 data-i18n="hero.title">Que el dinero no sea <span class="resalta">la barrera</span> para hacer música.</h1>
+        <p class="bajada" data-i18n="hero.sub">Plugins y apps para practicar, componer y producir. Libres, sin suscripciones y hechos por un músico para músicos.</p>
         <div class="botones">
-          <a class="boton principal" href="#herramientas">Ver herramientas</a>
+          <a class="boton principal" href="#herramientas" data-i18n="hero.cta">Ver herramientas</a>
           <a class="boton" href="https://github.com/CapyMusic" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            Código en GitHub
+            <span data-i18n="hero.code">Código en GitHub</span>
           </a>
         </div>
       </div>
       <div class="escenario">
-        <img src="assets/capy.svg" width="420" height="420" alt="Capy, un carpincho con audífonos, mueve la cabeza al ritmo de la música">
+        <img src="assets/capy.svg" width="420" height="420" data-i18n-alt="hero.alt" alt="Capy, un carpincho con audífonos, mueve la cabeza al ritmo de la música">
       </div>
     </div>
     <div class="ecualizador" aria-hidden="true"></div>
@@ -231,9 +241,9 @@
   <section class="bloque" id="herramientas">
     <div class="envoltura">
       <div class="encabezado">
-        <span class="mono">// herramientas</span>
-        <h2>Lo que estoy construyendo</h2>
-        <p>Cada herramienta es gratis, funciona en tu computador y su código está abierto para que cualquiera pueda revisarlo y, si gusta, contribuir con mejoras para su posterior integración.</p>
+        <span class="mono" data-i18n="tools.kicker">// herramientas</span>
+        <h2 data-i18n="tools.title">Lo que estoy construyendo</h2>
+        <p data-i18n="tools.sub">Cada herramienta es gratis, funciona en tu computador y su código está abierto para que cualquiera pueda revisarlo y, si gusta, contribuir con mejoras para su posterior integración.</p>
       </div>
 
       <div class="rejilla">
@@ -243,31 +253,31 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
           </div>
           <h3>CapyCanto</h3>
-          <p class="tipo">Entrenador de canto · macOS</p>
-          <p class="texto">El piano toca una nota, tú la cantas y Capy te dice en tiempo real si subes o bajas. También convierte la acapella de una canción en notas para practicarla.</p>
-          <a class="enlace" href="https://github.com/CapyMusic/capycanto" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+          <p class="tipo" data-i18n="canto.type">Entrenador de canto · macOS</p>
+          <p class="texto" data-i18n="canto.text">El piano toca una nota, tú la cantas y Capy te dice en tiempo real si subes o bajas. También convierte la acapella de una canción en notas para practicarla.</p>
+          <a class="enlace" href="https://github.com/CapyMusic/capycanto" target="_blank" rel="noopener noreferrer" data-i18n="canto.link">Ver en GitHub →</a>
         </article>
 
         <article class="tarjeta" style="--acento: var(--ia)">
-          <span class="estado">Pronto</span>
+          <span class="estado" data-i18n="status.soon">Pronto</span>
           <div class="icono" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c3 0 3-12 6-12s2 12 5 12 3-8 5-8 2 8 4 8"/></svg>
           </div>
           <h3>CapyPump</h3>
           <p class="tipo">Plugin AU · VST3 · LV2</p>
-          <p class="texto">Dibuja una curva y CapyPump la aplica al volumen, al filtro y al paneo en cada pulso. El clásico "bombeo" de sidechain, sincronizado al tempo de tu DAW.</p>
-          <span class="enlace pronto">Muy pronto aquí</span>
+          <p class="texto" data-i18n="pump.text">Dibuja una curva y CapyPump la aplica al volumen, al filtro y al paneo en cada pulso. El clásico "bombeo" de sidechain, sincronizado al tempo de tu DAW.</p>
+          <span class="enlace pronto" data-i18n="pump.link">Muy pronto aquí</span>
         </article>
 
         <article class="tarjeta" style="--acento: var(--calor)">
-          <span class="estado">En camino</span>
+          <span class="estado" data-i18n="status.way">En camino</span>
           <div class="icono" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18M10 3v18M15 3v18M20 3v18M5 3h15M5 8h15M5 13h15"/><circle cx="10" cy="10.5" r="1.6" fill="currentColor"/><circle cx="15" cy="15.5" r="1.6" fill="currentColor"/></svg>
           </div>
           <h3>Cifra</h3>
-          <p class="tipo">Acordes de cualquier canción</p>
-          <p class="texto">Escucha una canción y te muestra los acordes a medida que suena, para tocarla en guitarra, piano o ukelele.</p>
-          <span class="enlace pronto">En desarrollo</span>
+          <p class="tipo" data-i18n="cifra.type">Acordes de cualquier canción</p>
+          <p class="texto" data-i18n="cifra.text">Escucha una canción y te muestra los acordes a medida que suena, para tocarla en guitarra, piano o ukelele.</p>
+          <span class="enlace pronto" data-i18n="cifra.link">En desarrollo</span>
         </article>
       </div>
     </div>
@@ -276,9 +286,9 @@
   <section class="bloque" id="por-que">
     <div class="envoltura">
       <div class="encabezado">
-        <span class="mono">// por qué</span>
-        <h2>¿Por qué hacer este proyecto personal?</h2>
-        <p>Muy pronto te cuento la historia.</p>
+        <span class="mono" data-i18n="why.kicker">// por qué</span>
+        <h2 data-i18n="why.title">¿Por qué hacer este proyecto personal?</h2>
+        <p data-i18n="why.text">Muy pronto te cuento la historia.</p>
       </div>
     </div>
   </section>
@@ -286,29 +296,29 @@
   <section class="bloque">
     <div class="envoltura">
       <div class="encabezado">
-        <span class="mono">// principios</span>
-        <h2>Cómo hacemos las cosas</h2>
+        <span class="mono" data-i18n="pr.kicker">// principios</span>
+        <h2 data-i18n="pr.title">Cómo hacemos las cosas</h2>
       </div>
       <div class="principios">
         <div class="principio">
           <span class="num mono">01</span>
-          <h3>Gratis de verdad</h3>
-          <p>Sin suscripciones, sin pruebas que vencen y sin funciones bloqueadas detrás de un pago.</p>
+          <h3 data-i18n="pr1.t">Gratis de verdad</h3>
+          <p data-i18n="pr1.p">Sin suscripciones, sin pruebas que vencen y sin funciones bloqueadas detrás de un pago.</p>
         </div>
         <div class="principio">
           <span class="num mono">02</span>
-          <h3>Código abierto</h3>
-          <p>Todo el código está en GitHub bajo licencia AGPLv3. Puedes leerlo, aprender de él y mejorarlo.</p>
+          <h3 data-i18n="pr2.t">Código abierto</h3>
+          <p data-i18n="pr2.p">Todo el código está en GitHub bajo licencia AGPLv3. Puedes leerlo, aprender de él y mejorarlo.</p>
         </div>
         <div class="principio">
           <span class="num mono">03</span>
-          <h3>Tu música es tuya</h3>
-          <p>Por defecto todo se procesa en tu computador. Tu voz y tus canciones no se suben a ningún lado.</p>
+          <h3 data-i18n="pr3.t">Tu música es tuya</h3>
+          <p data-i18n="pr3.p">Por defecto todo se procesa en tu computador. Tu voz y tus canciones no se suben a ningún lado.</p>
         </div>
         <div class="principio">
           <span class="num mono">04</span>
-          <h3>Hecho por un músico</h3>
-          <p>Cada herramienta nace de algo que necesité al tocar, cantar o producir.</p>
+          <h3 data-i18n="pr4.t">Hecho por un músico</h3>
+          <p data-i18n="pr4.p">Cada herramienta nace de algo que necesité al tocar, cantar o producir.</p>
         </div>
       </div>
     </div>
@@ -316,10 +326,10 @@
 
   <section class="cierre">
     <div class="envoltura">
-      <h2>¿Haces música? Prueba, rompe y cuéntame.</h2>
-      <p>Las herramientas están en beta. Cada error que reportas y cada idea que compartes las hace mejores para todos.</p>
+      <h2 data-i18n="end.title">¿Haces música? Prueba, rompe y cuéntame.</h2>
+      <p data-i18n="end.text">Las herramientas están en beta. Cada error que reportas y cada idea que compartes las hace mejores para todos.</p>
       <div class="botones">
-        <a class="boton principal" href="https://github.com/CapyMusic" target="_blank" rel="noopener noreferrer">Ir a GitHub</a>
+        <a class="boton principal" href="https://github.com/CapyMusic" target="_blank" rel="noopener noreferrer" data-i18n="end.cta">Ir a GitHub</a>
         <a class="boton" href="https://www.instagram.com/gabrielolmosmusic/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
@@ -328,7 +338,7 @@
 
 <footer class="pie">
   <div class="envoltura">
-    <span>© 2026 Gabriel Olmos · CapyMusic y el personaje Capy son marcas de su autor.</span>
+    <span data-i18n="foot">© 2026 Gabriel Olmos · CapyMusic y el personaje Capy son marcas de su autor.</span>
     <nav>
       <a href="https://github.com/CapyMusic" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.instagram.com/gabrielolmosmusic/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -350,6 +360,83 @@
     barra.style.setProperty("--i", i);
     eq.appendChild(barra);
   }
+
+  // ---------- Idioma: español (en el HTML) e inglés ----------
+  // Elige: ?lang=en|es en la dirección, luego la última elección guardada, luego el idioma del navegador.
+  const EN = {
+    "title": "CapyMusic · Free music tools",
+    "meta.desc": "Free and open-source music plugins and apps, so money is never a barrier to creating.",
+    "nav.tools": "Tools",
+    "nav.why": "Why",
+    "hero.tag": "Free and open source",
+    "hero.title": 'Money shouldn’t be <span class="resalta">the barrier</span> to making music.',
+    "hero.sub": "Plugins and apps to practice, compose and produce. Free, no subscriptions, made by a musician for musicians.",
+    "hero.cta": "See the tools",
+    "hero.code": "Code on GitHub",
+    "hero.alt": "Capy, a capybara wearing headphones, bobs its head to the music",
+    "tools.kicker": "// tools",
+    "tools.title": "What I’m building",
+    "tools.sub": "Every tool is free, runs on your computer, and its code is open so anyone can review it and, if they’d like, contribute improvements to be merged in.",
+    "canto.type": "Singing trainer · macOS",
+    "canto.text": "The piano plays a note, you sing it, and Capy tells you in real time whether you’re sharp or flat. It also turns a song’s a cappella into notes so you can practice it.",
+    "canto.link": "View on GitHub →",
+    "status.soon": "Soon",
+    "pump.text": "Draw a curve and CapyPump applies it to volume, filter and pan on every beat. The classic sidechain “pump”, synced to your DAW’s tempo.",
+    "pump.link": "Coming here very soon",
+    "status.way": "On the way",
+    "cifra.type": "Chords for any song",
+    "cifra.text": "Listens to a song and shows you the chords as it plays, so you can play along on guitar, piano or ukulele.",
+    "cifra.link": "In development",
+    "why.kicker": "// why",
+    "why.title": "Why make this personal project?",
+    "why.text": "I’ll tell you the story very soon.",
+    "pr.kicker": "// principles",
+    "pr.title": "How we do things",
+    "pr1.t": "Truly free",
+    "pr1.p": "No subscriptions, no expiring trials and no features locked behind a paywall.",
+    "pr2.t": "Open source",
+    "pr2.p": "All the code is on GitHub under the AGPLv3 license. You can read it, learn from it and improve it.",
+    "pr3.t": "Your music is yours",
+    "pr3.p": "By default everything is processed on your computer. Your voice and your songs are never uploaded anywhere.",
+    "pr4.t": "Made by a musician",
+    "pr4.p": "Every tool comes from something I needed while playing, singing or producing.",
+    "end.title": "Make music? Try it, break it, and tell me.",
+    "end.text": "The tools are in beta. Every bug you report and every idea you share makes them better for everyone.",
+    "end.cta": "Go to GitHub",
+    "foot": "© 2026 Gabriel Olmos · CapyMusic and the Capy character are trademarks of their author.",
+  };
+
+  // El español se toma del propio HTML, así no se escribe dos veces.
+  const ES = { "title": document.title };
+  document.querySelectorAll("[data-i18n]").forEach(el => ES[el.dataset.i18n] = el.innerHTML);
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => ES[el.dataset.i18nAlt] = el.alt);
+  document.querySelectorAll("[data-i18n-content]").forEach(el => ES[el.dataset.i18nContent] = el.content);
+
+  const botonIdioma = document.querySelector(".idioma");
+
+  function ponerIdioma(lang, recordar) {
+    const t = lang === "en" ? EN : ES;
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelectorAll("[data-i18n]").forEach(el => { if (t[el.dataset.i18n]) el.innerHTML = t[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-alt]").forEach(el => el.alt = t[el.dataset.i18nAlt]);
+    document.querySelectorAll("[data-i18n-content]").forEach(el => el.content = t[el.dataset.i18nContent]);
+    botonIdioma.textContent = lang === "en" ? "ES" : "EN";
+    botonIdioma.setAttribute("aria-label", lang === "en" ? "Leer en español" : "Read in English");
+    const url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+    if (recordar) try { localStorage.setItem("idioma", lang); } catch (e) {}
+  }
+
+  const pedido = new URLSearchParams(location.search).get("lang");
+  let guardado = null;
+  try { guardado = localStorage.getItem("idioma"); } catch (e) {}
+  const navegador = (navigator.languages?.[0] || navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en";
+  const inicial = ["es", "en"].includes(pedido) ? pedido : (guardado || navegador);
+  if (inicial === "en") ponerIdioma("en", false);
+
+  botonIdioma.addEventListener("click", () => ponerIdioma(document.documentElement.lang === "en" ? "es" : "en", true));
 </script>
 </body>
 </html>
