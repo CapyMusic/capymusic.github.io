@@ -7,27 +7,46 @@
     </radialGradient>
   </defs>
   <style>
-    #cabeza  { animation: cabecea 1s ease-in-out infinite; }
-    #cuerpo  { transform-box: fill-box; transform-origin: 50% 100%; animation: respira 2s ease-in-out infinite; }
+    /* Capy escucha música: cabecea al pulso inclinándose a cada lado, y las notas suben bailando. */
+    #cabeza  { transform-box: view-box; transform-origin: 200px 236px; animation: groove 1.6s ease-in-out infinite; }
+    #cuerpo  { transform-box: fill-box; transform-origin: 50% 100%; animation: respira 0.8s ease-in-out infinite; }
     #ojos    { transform-box: fill-box; transform-origin: 50% 50%; animation: parpadea 4s infinite; }
-    #luces   { animation: late 1s ease-in-out infinite; }
-    #piso    { animation: late 1s ease-in-out infinite; }
-    .nota    { opacity: 0; animation: flota 3s ease-out infinite; }
-    .nota.n2 { animation-delay: 1.5s; }
+    #luces   { animation: late 0.8s ease-in-out infinite; }
+    #piso    { animation: late 0.8s ease-in-out infinite; }
+    .nota    { opacity: 0; animation: flota-der 2.4s ease-out infinite; }
+    .nota.n2 { animation-name: flota-izq; animation-delay: 0.8s; }
+    .nota.n3 { animation-delay: 1.6s; }
 
-    @keyframes cabecea  { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-    @keyframes respira  { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.025); } }
+    @keyframes groove {
+      0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+      25%           { transform: translateY(6px) rotate(-4deg); }
+      75%           { transform: translateY(6px) rotate(4deg); }
+    }
+    @keyframes respira  { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.975); } }
     @keyframes parpadea { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.1); } }
     @keyframes late     { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-    @keyframes flota    {
-      0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+    @keyframes flota-der {
+      0%   { opacity: 0; transform: translate(0, 10px) rotate(0deg) scale(0.7); }
       15%  { opacity: 1; }
-      100% { opacity: 0; transform: translate(14px, -70px) rotate(12deg); }
+      40%  { transform: translate(14px, -24px) rotate(14deg) scale(1); }
+      70%  { opacity: 0.9; transform: translate(2px, -52px) rotate(-8deg) scale(1); }
+      100% { opacity: 0; transform: translate(18px, -84px) rotate(12deg) scale(0.9); }
+    }
+    @keyframes flota-izq {
+      0%   { opacity: 0; transform: translate(0, 10px) rotate(0deg) scale(0.7); }
+      15%  { opacity: 1; }
+      40%  { transform: translate(-14px, -24px) rotate(-14deg) scale(1); }
+      70%  { opacity: 0.9; transform: translate(-2px, -52px) rotate(8deg) scale(1); }
+      100% { opacity: 0; transform: translate(-18px, -84px) rotate(-12deg) scale(0.9); }
     }
 
+    /* Con "Reducir movimiento" Capy sigue escuchando, pero más tranquilo. */
     @media (prefers-reduced-motion: reduce) {
-      #cabeza, #cuerpo, #ojos, #luces, #piso, .nota { animation: none; }
-      .nota { opacity: 1; }
+      #cabeza { animation-duration: 2.6s; }
+      #cuerpo, #luces, #piso { animation-duration: 1.3s; }
+      .nota { animation-duration: 4s; }
+      .nota.n2 { animation-delay: 1.33s; }
+      .nota.n3 { animation-delay: 2.66s; }
     }
   </style>
 
@@ -88,6 +107,13 @@
         <ellipse cx="0" cy="0" rx="9" ry="7" transform="rotate(-20)"/>
         <rect x="5" y="-38" width="4" height="38"/>
         <path d="M9 -38Q22 -31 18 -16Q16 -25 9 -27Z"/>
+      </g>
+    </g>
+    <g class="nota n3" transform-origin="348 176">
+      <g transform="translate(348 176) scale(0.8)" fill="#2fd6c3">
+        <ellipse cx="0" cy="0" rx="10" ry="7.5" transform="rotate(-20)"/>
+        <rect x="6" y="-42" width="4" height="42"/>
+        <path d="M10 -42Q24 -34 20 -18Q18 -28 10 -30Z"/>
       </g>
     </g>
   </g>
