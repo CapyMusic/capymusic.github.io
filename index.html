@@ -266,6 +266,7 @@
   footer.pie { padding: 36px 0 48px; border-top: 1px solid var(--linea); color: var(--suave); font-size: 14px; }
   footer.pie .envoltura { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
   footer.pie nav { display: flex; gap: 20px; }
+  footer.pie .privacidad { display: block; margin-top: 6px; font-size: 12px; opacity: .75; }
   footer.pie a { text-decoration: none; }
   footer.pie a:hover { color: var(--texto); }
 
@@ -298,6 +299,7 @@
     .boton, .tarjeta { transition: none; }
   }
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="68f23987-8fce-43ab-99e0-3a9c98d3c965" data-domains="capymusic.github.io"></script>
 </head>
 <body>
 
@@ -491,7 +493,10 @@
 
 <footer class="pie">
   <div class="envoltura">
-    <span data-i18n="foot">© 2026 Gabriel Olmos · CapyMusic y el personaje Capy son marcas de su autor.</span>
+    <div>
+      <span data-i18n="foot">© 2026 Gabriel Olmos · CapyMusic y el personaje Capy son marcas de su autor.</span>
+      <small class="privacidad" data-i18n="privacy">Contamos las visitas de forma anónima, sin cookies ni datos personales.</small>
+    </div>
     <nav>
       <a href="https://github.com/CapyMusic" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.instagram.com/gabrielolmosmusic/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -562,6 +567,7 @@
     "end.text": "The tools are in beta. Every bug you report and every idea you share makes them better for everyone.",
     "end.cta": "Go to GitHub",
     "foot": "© 2026 Gabriel Olmos · CapyMusic and the Capy character are trademarks of their author.",
+    "privacy": "We count visits anonymously, with no cookies or personal data.",
   };
 
   // El español se toma del propio HTML, así no se escribe dos veces.
